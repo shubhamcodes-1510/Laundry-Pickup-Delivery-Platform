@@ -23,6 +23,17 @@ function TrackingContent() {
 
   // Active search reference for real-time storage event updates
   const activeSearchRef = useRef({ id: '', mobile: '' });
+  const detailsRef = useRef(null);
+
+  // Smooth scroll to tracking details upon successful order lookup
+  useEffect(() => {
+    if (searchedBooking && detailsRef.current) {
+      const frameId = requestAnimationFrame(() => {
+        detailsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      return () => cancelAnimationFrame(frameId);
+    }
+  }, [searchedBooking]);
 
   // Initial client-side mount & URL search
   useEffect(() => {
@@ -205,7 +216,9 @@ function TrackingContent() {
       {hasSearched && (
         <div className="animate-in fade-in duration-300">
           {searchedBooking ? (
-            <OrderTimeline booking={searchedBooking} />
+            <div ref={detailsRef} className="scroll-mt-24">
+              <OrderTimeline booking={searchedBooking} />
+            </div>
           ) : (
             <div className="max-w-2xl mx-auto bg-white rounded-3xl p-8 sm:p-10 text-center border border-slate-200 shadow-sm">
               <div className="w-16 h-16 rounded-full bg-rose-50 text-rose-500 mx-auto flex items-center justify-center mb-4">
