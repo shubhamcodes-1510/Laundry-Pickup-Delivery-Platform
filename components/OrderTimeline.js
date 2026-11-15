@@ -151,30 +151,32 @@ export default function OrderTimeline({ booking }) {
       <div className="bg-slate-50 rounded-2xl p-6 border border-slate-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         <div>
           <span className="text-xs uppercase font-bold text-slate-600 block">Customer</span>
-          <div className="text-sm font-bold text-slate-900 mt-0.5">{booking.customerName}</div>
-          <div className="text-xs text-slate-600">+91 {booking.mobile}</div>
+          <div className="text-sm font-bold text-slate-900 mt-0.5">{booking.customerName || 'Customer'}</div>
+          <div className="text-xs text-slate-600">
+            {booking.mobile ? `+91 ${booking.mobile}` : 'Contact Provided'}
+          </div>
         </div>
 
         <div>
           <span className="text-xs uppercase font-bold text-slate-600 block">Service & Quantity</span>
-          <div className="text-sm font-bold text-slate-900 mt-0.5">{booking.serviceName}</div>
+          <div className="text-sm font-bold text-slate-900 mt-0.5">{booking.serviceName || 'Laundry Service'}</div>
           <div className="text-xs text-slate-600">
-            {booking.quantity} {booking.unit} (@ ₹{booking.rate}/{booking.unit})
+            {booking.quantity || 1} {booking.unit || 'kg'} (@ ₹{booking.rate || 0}/{booking.unit || 'kg'})
           </div>
         </div>
 
         <div>
           <span className="text-xs uppercase font-bold text-slate-600 block">Pickup Date & Slot</span>
           <div className="text-sm font-bold text-slate-900 mt-0.5">{formatDate(booking.pickupDate)}</div>
-          <div className="text-xs text-slate-600">{booking.timeSlot}</div>
+          <div className="text-xs text-slate-600">{booking.timeSlot || 'Standard Slot'}</div>
         </div>
 
         <div>
           <span className="text-xs uppercase font-bold text-slate-600 block">Estimated Amount</span>
           <div className="text-lg font-black text-blue-600 mt-0.5">
-            {formatCurrency(booking.totalAmount)}
+            {formatCurrency(booking.totalAmount || 0)}
           </div>
-          <div className="text-xs text-slate-600">Method: {booking.paymentMethod}</div>
+          <div className="text-xs text-slate-600">Method: {booking.paymentMethod || 'Cash on Delivery'}</div>
         </div>
       </div>
 
@@ -183,7 +185,9 @@ export default function OrderTimeline({ booking }) {
         <div className="flex items-center gap-2">
           <MapPin className="w-4 h-4 text-blue-500 shrink-0" />
           <span>
-            Pickup: {booking.address}, {booking.city} - {booking.pincode}
+            Pickup: {booking.address || 'Address provided'}
+            {booking.city ? `, ${booking.city}` : ''}
+            {booking.pincode ? ` - ${booking.pincode}` : ''}
           </span>
         </div>
         <div className="flex items-center gap-1.5 text-slate-600 italic">
